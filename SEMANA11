@@ -1,0 +1,93 @@
+using System;
+using System.Collections.Generic;
+
+class TraductorOriginal
+{
+    static void Main()
+    {
+        // Diccionario inicial inglés -> español
+        Dictionary<string, string> diccionario = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            {"time", "tiempo"}, {"person", "persona"}, {"year", "año"}, {"way", "camino"},
+            {"day", "día"}, {"thing", "cosa"}, {"man", "hombre"}, {"world", "mundo"},
+            {"life", "vida"}, {"hand", "mano"}, {"part", "parte"}, {"child", "niño"},
+            {"eye", "ojo"}, {"woman", "mujer"}, {"place", "lugar"}, {"work", "trabajo"},
+            {"week", "semana"}, {"case", "caso"}, {"point", "punto"}, {"government", "gobierno"},
+            {"company", "empresa"}
+        };
+
+        bool ejecutar = true;
+
+        while (ejecutar)
+        {
+            Console.WriteLine("\n==================== MENÚ ====================");
+            Console.WriteLine("1. Traducir una frase");
+            Console.WriteLine("2. Agregar palabra al diccionario");
+            Console.WriteLine("0. Salir");
+            Console.Write("Seleccione una opción: ");
+            string opcion = Console.ReadLine();
+
+            switch (opcion)
+            {
+                case "1":
+                    Traducir(diccionario);
+                    break;
+                case "2":
+                    Agregar(diccionario);
+                    break;
+                case "0":
+                    ejecutar = false;
+                    Console.WriteLine("Programa finalizado. ¡Hasta luego!");
+                    break;
+                default:
+                    Console.WriteLine("Opción inválida. Intente nuevamente.");
+                    break;
+            }
+        }
+    }
+
+    static void Traducir(Dictionary<string, string> diccionario)
+    {
+        Console.Write("\nIngrese la frase a traducir: ");
+        string frase = Console.ReadLine();
+        string[] palabras = frase.Split(' ');
+        List<string> resultado = new List<string>();
+
+        foreach (var palabra in palabras)
+        {
+            string palabraBase = palabra.TrimEnd('.', ',', ';', ':', '!', '?');
+            string final = palabra.Substring(palabraBase.Length);
+
+            if (diccionario.TryGetValue(palabraBase, out string traduccion))
+            {
+                resultado.Add(traduccion + final);
+            }
+            else
+            {
+                resultado.Add(palabra);
+            }
+        }
+
+        Console.WriteLine("Traducción parcial: " + string.Join(" ", resultado));
+    }
+
+    static void Agregar(Dictionary<string, string> diccionario)
+    {
+        Console.Write("\nIngrese la palabra en inglés: ");
+        string ingles = Console.ReadLine().Trim();
+
+        Console.Write("Ingrese la traducción al español: ");
+        string espanol = Console.ReadLine().Trim();
+
+        if (!diccionario.ContainsKey(ingles))
+        {
+            diccionario.Add(ingles, espanol);
+            Console.WriteLine($"Palabra '{ingles}' agregada correctamente.");
+        }
+        else
+        {
+            Console.WriteLine("La palabra ya existe en el diccionario.");
+        }
+    }
+}
+
